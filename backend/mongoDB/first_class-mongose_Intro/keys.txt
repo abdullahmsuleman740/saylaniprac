@@ -1,0 +1,7 @@
+username
+abdullahsulemanpnc_db_user
+password
+T5s7Pp198BFzBy7I
+
+mongodb+srv://abdullahsulemanpnc_db_user:T5s7Pp198BFzBy7I@cluster0.bxah09l.mongodb.net/
+
