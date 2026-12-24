@@ -21,11 +21,15 @@ const signup = async (req, res, next) => {
         }
 
         const userdata = new user(body);
-
+        const otpExpiry = Date.now() + 60000
         const otp = uuidv4().slice(0,6);   
 
         const hashedPass = await bcrypt.hash(body.password, 12);
+
         userdata.password = hashedPass
+        userdata.otp = otp
+        userdata.otpExpiry = otpExpiry
+        
         await userdata.save()
         return succsesResponse(200, true, "user signup succsesfully", undefined, null, res)
 
