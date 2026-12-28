@@ -4,6 +4,7 @@ import { error } from 'node:console';
 import { errorMiddleware } from './middleware/middleware.js';
 import userRoutes from './routes/userRoutes.js';
 import { connectDB } from './db/connect.js';
+import authRoutes from './routes/authroutes.js';
 
 
 
@@ -28,7 +29,7 @@ app.use(express.json())
 app.use("/api/users",userRoutes)
 
 // auth route
-// app.use("/api/auth")
+app.use("/api/auth",authRoutes)
 
 //  error middleware
 app.use(errorMiddleware)
