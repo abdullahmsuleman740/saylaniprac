@@ -49,4 +49,59 @@ const resendOTP = async (req, res, next) => {
     }
 }
 
-export { resendOTP }
+// verify otp
+
+const verifyOTP = async (req, res, next) => {
+    
+    console.log("Request Body:", req.body);
+
+    try {
+
+        // Your remaining code
+        const body = req.body;
+
+        if (!body.email || !body.otp) {
+            throw new Error('OTP & Email Are Required')
+        }
+
+        const User = await user.findOne({ email: body.email })
+
+        if (!User) {
+            throw new Error('user not found')
+        }
+
+        if( User.otpExpiry < Date.now()){
+            throw new Error("OTP is Expired!")
+
+        }
+        if( User.otp != body.otp){
+            throw new Error("Invalid OTP")
+
+        }
+
+         if( User.otp === body.otp){
+        User.otp = null
+        User.otpExpiry = null 
+        User.isEmailVerified  = true
+
+
+        }
+
+
+        await User.save()
+        console.log("database hogaya verify ke baad");
+
+
+       
+
+        return succsesResponse(200, true, `verify OTP Succsesfully`, undefined, null, res)
+
+
+    } catch (error) {
+        next(error.message);
+
+    }
+}
+
+
+export { resendOTP , verifyOTP }
