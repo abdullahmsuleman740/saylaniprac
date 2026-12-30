@@ -11,6 +11,7 @@ import authRoutes from './routes/authroutes.js';
 dotenv.config()
 const app = express()
 const PORT = process.env.PORT ||  5500
+app.use(express.json())
 
 
 app.get("/",(req, res) => {
@@ -21,7 +22,13 @@ app.get("/",(req, res) => {
 })
 
 // body parsing middlewarew
-app.use(express.json())
+
+
+
+// app.get("/test", (req, res) => {
+//     res.send("Main app working");
+// });
+
 
 
 
@@ -30,6 +37,7 @@ app.use("/api/users",userRoutes)
 
 // auth route
 app.use("/api/auth",authRoutes)
+
 
 //  error middleware
 app.use(errorMiddleware)
@@ -40,4 +48,6 @@ app.use(errorMiddleware)
 app.listen(PORT,() => {
     console.log(`Server is listening on ${PORT}`);
     connectDB()
+    console.log(error.message);
+    
 })

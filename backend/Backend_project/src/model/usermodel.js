@@ -36,6 +36,12 @@ const userSchema = new mongoose.Schema({
     isEmailVerified: {
         type: Boolean,
         default: false
+    },
+    forForgetPassword:{
+        type:String,
+    },
+     ForgetPassword:{
+        type:String,
     }
 }, { timestamps: true }
 )

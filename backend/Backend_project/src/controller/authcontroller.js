@@ -103,5 +103,32 @@ const verifyOTP = async (req, res, next) => {
     }
 }
 
+const forgotPassword = async (req, res, next) =>{
+    try {
+        const sixcharacterpass = uuidv4().slice(0, 6);
 
-export { resendOTP , verifyOTP }
+        const {email} = req.body;
+
+        let User;
+        if(email){
+           User =  await user.findOne({email: email})
+        }
+
+
+
+        if(!email){
+            throw new Error("email is required")
+        }
+
+        const returnSendEmail = await sendEmailOTP(email, sixcharacterpass)
+
+        User.ForgetPassword = sixcharacterpass
+
+        succsesResponse(200,true,"email succsesfully send",)
+        
+    } catch (error) {
+        next(error.message)
+    }
+}
+
+export { resendOTP , verifyOTP ,  forgotPassword}
